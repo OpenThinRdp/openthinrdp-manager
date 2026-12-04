@@ -109,6 +109,12 @@ of thin clients from the same window.
 
 **[⬇ Download the free manager](https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest)**
 
+## Contact
+
+- Something that does not work, or what the manager found on your site: an [issue](https://github.com/OpenThinRdp/openthinrdp-manager/issues).
+- Questions and ideas: the [discussions](https://github.com/OpenThinRdp/openthinrdp/discussions) of OpenThinRDP.
+- Anything else, or what you would rather not write in public: [openthinrdp@gmail.com](mailto:openthinrdp@gmail.com).
+
 ## License
 
 Free for any use, also commercial, closed: see [LICENSE.md](LICENSE.md). The thin client OpenThinRDP is open source (GPLv3).
