@@ -2,6 +2,17 @@
 
 Every release of OpenThinRDP Manager, newest first. Downloads: [Releases](https://github.com/OpenThinRdp/openthinrdp-manager/releases).
 
+## 1.2.1 (2026-12-06)
+
+OpenThinRDP Manager 1.2.1, with [OpenThinRDP 0.4.1](https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.1).
+
+- **The manager in French, Chinese and Spanish** (Français, 简体中文, Español): every page, message and health check. Pick it in *Settings > The site > Language of this manager*.
+- **One file per language**: every text of OpenThinRDP in one language, the devices and the manager, in one `.txt` ([the files](https://github.com/OpenThinRdp/openthinrdp/tree/main/translations)). *Add a language* takes it as it is: the devices get their part, the manager adds its part to the language list, and a wrong line is shown with its number.
+- **Send to the project** makes one `.txt` for each language you added by hand, ready to drag into a new translation.
+- Home, *Last 24 hours*: the hours under the grid are shown in full again.
+
+A native speaker reading the French, Chinese or Spanish is very welcome: open the file of your language in [translations](https://github.com/OpenThinRdp/openthinrdp/tree/main/translations) and send what reads better.
+
 ## 1.2.0 (2026-12-06)
 
 OpenThinRDP Manager 1.2.0, the manager of the **major update** [OpenThinRDP 0.4.0](https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.0).
