@@ -10,6 +10,8 @@ A zip downloaded with a browser marks its files as coming from the internet, and
 
 Already on 1.2.0 or 1.2.1 and it opens? It updates itself. It does not open? Download 1.2.2 below and extract it, or in the folder of the manager run `Get-ChildItem -Recurse | Unblock-File` in PowerShell.
 
+Also: **Versions** is now one click away on each device (its own versions) and on the devices of the site or a group, not only in the settings.
+
 Thanks to @arnlav-dev for the precise report.
 
 ## 1.2.1 (2026-12-06)
