@@ -1,0 +1,427 @@
+# Changelog
+
+Every release of OpenThinRDP Manager, newest first. Downloads: [Releases](https://github.com/OpenThinRdp/openthinrdp-manager/releases).
+
+## 1.2.0 (2026-12-06)
+
+OpenThinRDP Manager 1.2.0, the manager of the **major update** [OpenThinRDP 0.4.0](https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.0).
+
+- **Post-quantum, everywhere you manage** ([how to turn it on](https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/post-quantum.md)):
+  - the central configuration and its manifest are signed with ML-DSA-65 (FIPS 204) next to the classic signature, with Windows itself (CNG);
+  - post-quantum TLS (X25519MLKEM768) for the RDP sessions of your Windows desktops, set by their GPO after a pilot on one desktop, with each desktop's key exchange shown in the health check;
+  - post-quantum SSH to the devices, turned on only once the manager's own connection is ready for it;
+  - a WireGuard pre-shared key per device, with the lines for the server ready to copy;
+  - this manager and its updates are signed post-quantum too, and it checks that signature before installing itself.
+- **Versions of the configuration**: every change is kept. See the history, compare any two versions, restore one with a click; a missing folder is made again.
+- **RDP certificates of the desktops** from the CA of the manager, bound again after every renewal, so a desktop never falls back to a self-signed one.
+- **Settings checked like the device checks them**: the list and the rules come from the device's own description of its settings, so a value the device would refuse is caught before you save.
+- **Languages for the devices** (*Settings > The site > Add a language for the devices*, [#258](https://github.com/OpenThinRdp/openthinrdp/issues/258)): try or use a translation without building an image, checked before use, and send it to the project as a .zip.
+- **The manager in German** (Deutsch), translated by @Mario-Geissler: every page, message and health check.
+- **One window**: everything now lives in the web window.
+- **Health check of the desktops**: a desktop with a vTPM whose configuration version is older than the host's gets one clear warning and the cure, *Update the version*.
+- Secrets of the vault stored by level; **security** hardening.
+
+Comes with [OpenThinRDP 0.4.0](https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.0): release it to a group of pilot devices first, then to all.
+
+## 1.1.16 (2026-12-04)
+
+
+- **A new, empty management folder** ([#7](https://github.com/OpenThinRdp/openthinrdp-manager/issues/7)). In a brand-new folder, with no `config\` inside yet, *Settings > Save* stopped with an error about `config\changes.log`. The first change now creates the folder.
+- **Deutsch and Français** in the language list of the devices (*Settings*), for the two new translations of [OpenThinRDP 0.3.16](https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.3.16).
+
+Comes with [OpenThinRDP 0.3.16](https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.3.16).
+
+
+## 1.1.15 (2026-12-03)
+
+
+- **Code signing again with the manager open** ([#5](https://github.com/OpenThinRdp/openthinrdp-manager/issues/5)). Signing again from *Settings > Security > Code signing* while the manager was open ended in "Unexpected error of the manager: … OpenThinRDP-Manager.exe … in use by another process": it tried to write the launcher it was running from. Files already signed with the chosen certificate are now left as they are, and a launcher in use gets a signed copy in its place, the way an update does (the one running is removed at a later start).
+
+Comes with [OpenThinRDP 0.3.15](https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.3.15), a **major update** (a new base of FreeRDP): devices with a management folder install it once you release it from *Updates*, best to a group of pilot devices first.
+
+Thanks to @arnlav-dev for the report.
+
+
+## 1.1.14 (2026-12-02)
+
+OpenThinRDP Manager 1.1.14: it now runs where only signed scripts run.
+
+- **Execution policy AllSigned, e.g. by GPO** ([#5](https://github.com/OpenThinRdp/openthinrdp-manager/issues/5)). Signing the manager (Settings > Security > Code signing) signed its launcher but not the small script the launcher starts, so with *AllSigned* PowerShell refused it and the access window waited for ever. Both start scripts are now signed too, again after every update, and the manager still checks every file against what the release signed (only the signature block is set aside; code added after it is refused).
+- **A clear message instead of a window that waits.** When PowerShell stops before the manager opens, the access window now says why, with the error of PowerShell.
+- **Trusted Publishers.** Settings > Security > Code signing says when your certificate is not among the Trusted Publishers of the PC: with *AllSigned*, PowerShell refuses or asks for scripts of a publisher it does not trust yet. Best deployed by GPO: *Computer Configuration > Policies > Windows Settings > Security Settings > Public Key Policies > Trusted Publishers*.
+- **No folder question at every start.** The management folder of the last time opens by itself; another one from Settings > Manager > Folder > *Open another folder...*.
+
+The manager updates itself (Updates page, or at the next start with *Update the manager by itself*). With a certificate chosen for code signing, 1.1.14 signs its start scripts at its first start.
+
+Thanks to @arnlav-dev for the report.
+
+
+## 1.1.13 (2026-12-02)
+
+OpenThinRDP Manager 1.1.13: the terminal in the older window too.
+
+- **Terminal... in the older window** ([#6](https://github.com/OpenThinRdp/openthinrdp-manager/issues/6)). On a PC without WebView2 the manager opens its older window, which did not have the *Terminal...* button of 1.1.12. It is now next to *Remote screen...* there as well.
+- **WebView2 offered where it is missing.** The manager comes with the Microsoft installer of WebView2, the engine of its newer window, but never offered it. It now asks once on a PC without it (about 150 MB from Microsoft); with a *no* the older window stays and the question does not come back.
+
+The manager updates itself (Updates page, or at the next start with *Update the manager by itself*).
+
+Thanks to @arnlav-dev for the report and the screenshots.
+
+
+## 1.1.12 (2026-12-02)
+
+OpenThinRDP Manager 1.1.12: a terminal on a device, and the USB list mode of the devices 0.3.14.
+
+- **Terminal...** on the page of a device ([#6](https://github.com/OpenThinRdp/openthinrdp-manager/issues/6)): an SSH terminal on the device as `otradmin`, in a window of its own, with the key of the vault and the device's host key. For administrators only, since `otradmin` may use sudo; it needs SSH on and the key of the manager on the device, as the remote screen.
+- **USB mode "list"** ([OpenThinRDP 0.3.14](https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.3.14)): only the listed USB devices reach Windows. On the *Peripherals* tab of a device, a device not in the list shows *stays on the device*; *whole* adds it to the list, *default* takes it off.
+
+The manager updates itself to this release.
+
+
+## 1.1.11 (2026-11-28)
+
+OpenThinRDP Manager 1.1.11: the custom checks can be edited again, and a click on the menu is no longer lost.
+
+- **Settings > Custom checks had no buttons**: *New check*, *Edit*, *Sign*, *Open folder* and *Delete* were missing from the page, and a click or a double click on a check did nothing. The same for the SSH keys of the devices in *Security*. Both have their buttons back, and a check opens with a double click.
+- **A click on the menu could look lost.** Home is drawn again by itself every few seconds; a click on another page in that moment got Home first, the menu went back to Home and the click had to be done again. The page asked now always wins.
+
+The manager updates itself to this release.
+
+## 1.1.10 (2026-11-28)
+
+OpenThinRDP Manager 1.1.10: a Hyper-V host with a VM switched off opens again in the Health Center.
+
+- **The page of a host failed** with *Cannot convert ... to type "System.Double"* when one of its VMs was switched off. A VM that is off has no processor reading; that missing value came back from the server as an empty object instead of nothing, and the page tried to read it as a number. Every reading of the servers is now cleaned of such empty values, including the last reading the manager shows at start.
+
+The manager updates itself to this release.
+
+## Prepare the PC 1.0.0 (2026-11-24)
+
+**Prepare the PC**: a small free program for the Windows PC you want to reach from an OpenThinRDP device. Open it, press **Fix everything**, and it shows in large type what to type on the device.
+
+- It checks the edition of Windows (Home cannot receive Remote Desktop), Remote Desktop and its service, the Windows firewall, your account (a Microsoft account signs in with its email and password, not the PIN), the Windows 11 option that allows only Windows Hello, the right to connect remotely, sleep on mains power and the address of the PC.
+- **Fix everything** turns on what is off, with the administrator confirmation of Windows only then.
+- One file, nothing to install, Windows 10 and 11, English, Italian, Dutch and Chinese.
+- The first time Windows may say *Windows protected your PC*: **More info**, then **Run anyway**.
+
+The devices with OpenThinRDP 0.3.7 point to it when they cannot connect. Guide: https://openthinrdp.github.io/pc
+
+
+## 1.1.9 (2026-11-24)
+
+﻿OpenThinRDP Manager 1.1.9: the Health Center sees a DNS server that no longer resolves internet names.
+
+- **Internet names**: each DNS server is asked for a made-up internet name, so no cache can answer for it. A server that still answers for the domain but no longer reaches the internet is shown in orange on its domain controller: every internet name of the devices would wait for its timeout first (5 s each on Linux).
+- **Copy the forwarders**: when another domain controller resolves internet names, the repair copies its DNS forwarders (and root hints) to the one that lost them and clears its DNS cache, after a confirmation.
+- **Forwarders in the details** of each domain controller, and a note on the domain when they differ between controllers.
+
+The manager updates itself to this release.
+
+
+## 1.1.8 (2026-11-16)
+
+OpenThinRDP Manager 1.1.8: the new logo, and the settings of OpenThinRDP 0.3.6.
+
+- **The new logo**: the icon of the program and of its window, at the foot of the menu, and big in *Settings › Manager › About*, with the version and the links of the project.
+- **Three more Wi-Fi networks** for a site, a group or one device (*Wi-Fi network 2-4* with their passwords): each key computed for its own network and never read back, as the Wi-Fi password. The page of a device shows the Wi-Fi networks it knows.
+- **Closing the session from the device**: the session bar and a key combination (*Key to close the session*, e.g. Ctrl+Alt+Q), both off by default.
+- **Chinese** in the languages of the devices, and the `cn` keyboard.
+
+The manager updates itself to this release.
+
+
+## 1.1.7 (2026-11-09)
+
+OpenThinRDP Manager 1.1.7: anonymous data at three levels, for itself and for the devices of OpenThinRDP 0.3.3.
+
+- **Full, Errors only or Off.** *Settings > Manager > Anonymous data for the project* chooses how much the manager sends: *Full* once a day (its version, Windows, how many devices in ranges, the size of what it reads and the pages and actions used, as counts), *Errors only* only on a day with errors (how many, never what they say), *Off* nothing. A manager that sent the anonymous counts before sends *Full*.
+- **For the devices.** The *Anonymous data for the project* setting of a site, a group or one device has the same three levels as OpenThinRDP 0.3.3 (`ANON_STATS` = `full`, `errors`, `off`).
+- **Where it goes.** To PostHog in the EU, with a random id for each send, no person profile and no IP address kept. [privacy.md](https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/privacy.md) lists every item.
+
+The manager updates itself to this release.
+
+
+## 1.1.6 (2026-11-08)
+
+OpenThinRDP Manager 1.1.6: the settings of the site and of a group are back, and the new settings of OpenThinRDP 0.3.2.
+
+- **Settings of the site and of a group.** On the Devices page, *Settings* of the site or of a group opens the settings that all its devices get (with *Managed here*), with *Devices* to go back. Since the web window it only showed the list of devices again. *All the settings of the devices* in Settings opens them too.
+- **A computer on another port.** The remote computer or broker takes `name:port`, the fallback brokers and the other computers a list of them, as devices with 0.3.2 do.
+- **Screen of the devices.** Two new settings for OpenThinRDP 0.3.2: *Screen resolution* (native or width x height) and *Screen scale* (auto, 100-200%).
+
+The manager updates itself to this release.
+
+
+## 1.1.5 (2026-11-05)
+
+OpenThinRDP Manager 1.1.5: the memory of each VM as the hypervisor really maps it, and several VMs at once.
+
+- **Memory of the VMs: large and small pages.** The bar of each VM now shows how its memory is mapped by the hypervisor: green the large pages (2 MB, 1 GB), red the small 4 KB pages, which make every memory access of the VM slower. A new column gives the share of small pages (marked from 20%, red from 50%) and the window opens on the worst VM first. Why it matters: on a real site, desktops with dynamic memory had 41-93% of their memory in small pages after a week of uptime, VMs with fixed memory 0-2%. A VM shut down and started again starts clean.
+- **Actions on VMs side by side.** Starting, shutting down or restarting a VM, or signing a user out, now holds only that VM: the other VMs and sessions can be acted on while it runs. Actions on a whole broker, host or node still run alone, and wait until no VM action is running. A VM action that succeeds says so in a short note instead of a window to close.
+- **Several VMs at once.** Desktops > "Shut down VMs..." and "Start VMs...": tick the VMs (each listed with who is signed in), confirm once, and they all run together, each result as it comes.
+- JEA: if you use the JEA endpoint of the manager, make it again from this version (the reading of a host changed).
+
+The manager updates itself to this release. The pages of each VM appear with the first reading made by 1.1.5.
+
+
+## 1.1.4 (2026-11-05)
+
+OpenThinRDP Manager 1.1.4: the processors of a Hyper-V host as they really are, and the use of each VM one click away.
+
+- **Processors of a host**: until 1.1.3 the manager showed what Windows of the host itself uses (the root partition), which stays near 0% however busy the VMs are. It now reads the hypervisor: the whole machine, split into its VMs and Windows of the host. Readings below 10% show one decimal (1.5%, not 0 or 2).
+- **The use of each VM**: in Infrastructure, click Memory or Processors of a host (or "Use of the VMs" on the card).
+  - Processors: every VM with a bar from 0 to 100% of its own virtual processors, and its share of the whole machine; a VM at 80% or more is marked.
+  - Memory: every VM with its assigned memory as a bar: green the fixed part (its startup memory), orange what dynamic memory added, the whole bar its maximum. The memory Windows in the VM asks for is shown beside it; a VM asking for more than it has is marked.
+- The busiest VM is named under the processors of the host.
+- JEA: if you use the JEA endpoint of the manager, make it again from this version (the reading of a host changed).
+
+The manager updates itself to this release. The figures per VM appear with the first reading made by 1.1.4.
+
+
+## 1.1.3 (2026-11-03)
+
+OpenThinRDP Manager 1.1.3: the page of the devices works again.
+
+- **Devices**: in 1.1.2 the detail of a device was not drawn (the page kept showing the one before). Fixed.
+- Behind the scenes, so that it does not happen again: every change of the manager is now checked as code (ESLint on the page, PSScriptAnalyzer on PowerShell) and every page, tab and window is drawn and clicked in the real window, as a user does, before a release. These checks fail on 1.1.2 with exactly this error.
+
+The manager updates itself to this release.
+
+
+## 1.1.2 (2026-11-03)
+
+OpenThinRDP Manager 1.1.2: exact numbers for a cluster that loses a node, ignored notices that really step aside, and every page checked on real data.
+
+**Room if a node fails**
+- Counted VM by VM, as the cluster does it: each VM restarts whole on one other node (by its startup memory), with 3 or 4 nodes they spread over the others, 2 GB a node are kept for Hyper-V, a node paused or down takes none. The same count on Home, in the *Room for a failure* check (now node by node in its facts) and before draining a node. Before, the free memory of all the nodes was added up, the free memory of the node that fails included.
+- Home: *Spare memory if a node fails, 30 days*, below zero when the VMs of a node would not all restart, saved at each reading; the forecast only after the last jump in the data.
+- Trends of memory and disks: a jump while the manager was closed (overnight) is no longer read as a trend.
+
+**Ignoring a notice**
+- An ignored notice leaves the counts, the score and the colours, with a state of its own (*ignored*), not *maintenance*.
+- *Until it changes*: it comes back when what it says changes, not when a counter goes up; the hardware log comes back with a new event.
+- The list of ignored notices says which ones still hide something, since when, and has a *Restore* button on each row.
+- Fixed: with two notices ignored the list was saved wrongly and the next *Ignore* failed.
+
+**Every page and window**
+- Every action of a right click also behind a **⋯** button on each row.
+- The tree of the Health Center shows the item that is open; device names whole and in natural order (2 before 10); versions newest first.
+- Experience: the three tables fit their space. Groups: the devices in no group are listed.
+- Version of a device: with no saved version the choice says so and how to get one (*Apply* did nothing).
+- Update hours: empty when not set (an example looked like the setting).
+- Settings, custom checks and notes with accents read correctly; numbers in the singular; temperatures with °C.
+
+**Feedback**
+- Once a week, until it is sent, the manager asks how it is going: a vote and what it is used for go as anonymous counts; the words open a GitHub discussion already written, which you post or not. Also from *Settings > Manager*. See [privacy](https://openthinrdp.github.io/privacy.html).
+
+The manager updates itself to this release.
+
+
+## 1.1.1 (2026-11-03)
+
+OpenThinRDP Manager 1.1.1: fixes.
+
+- **The window also when the manager starts from a network share.** Started from `\\server\share`, .NET refused to load the WebView2 engine from the network, and the manager opened its classic window without saying so (no *Ignore* on Home, for one). The engine is now copied once per version to your profile and loaded from there.
+- **Time servers**: a server with several time servers set (for example `ntp1` and `ntp2`) is no longer reported as *Changed from what was approved* each time Windows moves from one to the other. The Health Center compares the list of the servers set, not the one in use at that moment; an approval made before this release is updated by itself.
+- **Ignore until it changes**: a new choice when ignoring a notice. It comes back as soon as the notice says something new, such as a new critical event in the hardware log, so a fault you have already fixed does not stay on Home for 30 days.
+- The help of the *Browser* setting matches OpenThinRDP 0.3.1 (no browser in the image; only the one chosen, and only with a web page).
+
+The manager updates itself to this release.
+
+
+## 1.1.0 (2026-11-01)
+
+OpenThinRDP Manager 1.1.0: the settings of OpenThinRDP 0.3.0, and two tools for a Hyper-V host.
+
+**OpenThinRDP 0.3.0**
+- **Environment of a device**: *Active Directory domain* or *Workgroup* (`SETUP`). The settings that belong to the other environment are hidden, on the site, on each group and on each device.
+- The new settings: other computers a device offers at sign-in, remembered password, Wake-on-LAN (the MAC address of each device's computer, and how long to wait), the live stick that keeps its settings, the browser of your choice (Chromium, Firefox ESR, Brave, Google Chrome, Microsoft Edge), Tailscale as a VPN.
+
+**Tools on a Hyper-V host**
+- **Checkpoint** of a virtual machine, from the host's row.
+- **New virtual machine from an ISO**: Generation 2, fixed memory, virtual TPM, Secure Boot, first start from the DVD; started at once if you ask. The quick way to try OpenThinRDP, or to make a test machine.
+
+The manager updates itself to this release.
+
+
+## 1.0.1 (2026-10-29)
+
+OpenThinRDP Manager 1.0.1: faster, no grey buttons without a reason, and what 1.0.0 got wrong on a real site.
+
+**Faster**
+- The window no longer stops while the servers are read: the model of the Health Center is built in the background (it took up to 2 s of the window after every reading and every part of one).
+- During a reading only its progress bar moves; the pages are drawn again only when new data come. Home goes from about a second to under 0.2 s.
+- The history of the Health Center is indexed and read once per day: Home no longer gets slower with every week of history.
+
+**Buttons and actions**
+- No grey button with nothing to do: a button that cannot do anything now (resume a node in service, start a VM already on, nothing to release) is not shown.
+- Restart / shut down a cluster node in service: it drains the node first (with the checks of a drain), restarts it, waits for it and resumes it with its VMs.
+- Restart the SQL primary: a planned failover first, then the restart. Restart the only broker: allowed, with a plain warning.
+- Maintenance, VM backup, backup logs, FSMO guide and Approve were greyed by mistake; the button that trusts the new certificate of an iDRAC was missing.
+- New **Tools** on every server, host and VM: PowerShell on it, Remote Desktop, the console of the VM, its C$, its events, Computer Management.
+
+**Diagnosis**
+- The hardware check says what the log of the iDRAC says (for example *Comm Error: Riser 1*); the hardware log is a tab of its own; the card of the checks can be enlarged.
+- A network card a host no longer sees at power on (a riser, a card) is an error, and the link down on the other node is said to be the direct link to it, not a cable.
+- Refused SQL sign-ins: who, from which computer, why and when, over 24 hours.
+- Experience: *Where the time goes*, per broker, Hyper-V host and desktop, with the longest phase; the slowest sign-ins show their broker, desktop and host.
+- The memory trend starts again after a restart or a drain (no more "full in 28 days" after a reboot).
+
+**Fixes**
+- Updating no longer ends with "the manager closed before opening" when the launcher has a `.args` with `-Folder` or `-Language`.
+- VM backup window, group rules, JEA list, the desktop of a user, a scheduled job (fields shown only when they apply), lists of servers on a narrow window, a Refresh button on Home.
+
+Updates from 1.0.0 by itself (Updates > This manager). From 1.0.0 the update shows the old closing error one last time if the launcher has a `.args`: the new launcher fixes it.
+
+
+## 1.0.0 (2026-10-28)
+
+The first release of the manager with **releases of its own**, numbered apart from the devices. It updates itself from here from now on; managers up to 0.2.27 get here through OpenThinRDP 0.2.28 (two updates in a row, by themselves).
+
+- **Faster readings, shown as they come**: servers, iDRACs and the rest are read at the same time, the iDRACs with one Redfish session each (a whole site went from 3 minutes to under one), the hosts in bulk. The last reading is shown at once when the manager opens; the new one goes into Home and the Health Center part by part, and its progress is at the top of Home.
+- **The Health Center no longer stays empty** when a number goes down very slowly (the days until it ran out were too many for the reading). A trend says how many days it was measured over, and for the memory of a Hyper-V host it names the usual cause: the ReFS cache of the shared volume.
+- **A changed iDRAC certificate** (a reset iDRAC makes a new one) is said as such, with both thumbprints, and **Trust the new certificate** takes it after a confirmation.
+- **No long .NET error** when the window closes after *Update the manager*. An error nobody caught is written to `%LOCALAPPDATA%\OpenThinRDP\manager-errors.log` and said in a few words.
+- **Anonymous counts**: once a day instead of once a week, one count per send ([privacy](https://github.com/OpenThinRdp/openthinrdp/blob/main/docs/privacy.md)).
+
+Signed with the project key (`LATEST.txt.sig`, and `MANIFEST.txt.sig` inside the zip); the launchers carry the Authenticode signature `CN=OpenThinRDP Project`.
+
+
+## 0.2.27 (2026-10-28)
+
+
+- **The anonymous counts get out** ([#167](https://github.com/OpenThinRdp/openthinrdp/issues/167)): a device started
+  them in the background of its report, which runs as a oneshot service, and systemd stopped them when the report
+  ended, before anything was sent, on every device. They now run in a unit of their own (`systemd-run`): seen on an
+  OptiPlex 3000 Thin Client, they reach the counter within a minute. What is sent does not change
+  ([privacy](docs/privacy.md)), and `ANON_STATS=off` still turns them off.
+- **Manager: no more `-EncodedCommand`**: the launcher started Windows PowerShell with the manager as a Base64 command
+  line, which EDRs such as SentinelOne report as suspicious. It now starts `OpenThinRDP-Manager.start.ps1`, a fixed
+  script of a few lines signed with the release, and hands it the manager on its standard input: nothing of the
+  manager goes on a command line or to the disk. After the update the manager starts once more through the launcher
+  of before; from the next start on, through the new one.
+- **Manager: the site key reaches every device by itself**: a device that was off when the site key was sent, or was
+  installed again, took no update from the folder any more (`UPDATE_KEY=site`: "invalid signature"). The manager, open
+  with the vault, now sends the key to such a device as soon as it is on (SSH), and notes it in `changes.log`.
+- **Manager: it opens again after updating itself**: after an update of 0.2.24-0.2.26 it could close instead of
+  starting again (the new start found the one still closing and gave way to it). It now waits for it.
+
+
+
+## 0.2.26 (2026-10-26)
+
+
+- **Webcams that keep up** ([#165](https://github.com/OpenThinRdp/openthinrdp/issues/165)): a webcam that compresses
+  to H.264 by itself sent that H.264 to Windows as it was, and those frames cannot be dropped: a late one held the
+  next and the picture fell behind. The webcam is now read in MJPEG and encoded by the device, which drops a late
+  frame and keeps up, on the **video engine of the processor** (Intel Quick Sync, VA-API) so the processor stays
+  free: 30 fps at 1080p on an OptiPlex 3000 Thin Client, the processor 89% idle. And Windows is offered at most
+  **1080p** (720p on a device without such a video engine), where it picked the largest a 2K webcam had. Three
+  settings change it: `CAMERA_H264`, `CAMERA_HWACCEL`, `CAMERA_MAX`, in the manager too.
+- FreeRDP [fb0198dbe](https://github.com/OpenThinRdp/openthinrdp/releases/tag/freerdp-fb0198dbe): the options of the
+  camera channel (`h264`, `hwaccel`, `maxres`), built with VA-API.
+- Tip: in a dark room many webcams lengthen their exposure and give half the frames (10 fps instead of 20-30). More
+  light, or a webcam with a fixed frame rate, helps more than any setting.
+
+
+
+## 0.2.25 (2026-10-26)
+
+
+- **The manager is signed with Authenticode**: `OpenThinRDP-Manager.exe` carries the signature of the project
+  (`CN=OpenThinRDP Project`, with a timestamp). An EDR or antivirus that held the manager back (SentinelOne,
+  [#133](https://github.com/OpenThinRdp/openthinrdp/issues/133)) is told once to allow it by signer, and every next
+  release passes: [how](https://github.com/OpenThinRdp/openthinrdp-manager/blob/main/docs/code-signing.md). Your own
+  code signing certificate still works too (*Settings > Security > Code signing*).
+- **The right time after the change of the clock**: Windows takes the time zone of the device only when a session
+  opens, so a session open across the change to or from daylight saving time showed the time one hour off until it
+  was opened again. The device now opens it again by itself when the clock changes: a few seconds, the programs stay
+  open.
+- **A new release is said where you look**: Home lists *New version for the devices* (or of the manager) with
+  what the folder publishes now, and the menu counts it on *Updates*. In 0.2.24 the window checked GitHub but showed
+  it nowhere.
+- **Readings that end**: the iDRACs are read in parallel, firmware, memory modules and processors only every 6
+  hours, and the next reading starts 3 minutes after the end of the last one (a reading longer than 3 minutes ran
+  back to back). Each step and each part of a controller keeps how long it took.
+- **Rings in proportion**: memory, disks and the other rings of the manager were drawn full or empty, never in between.
+- **A narrow window** puts the cards of a row two by two, then one under the other, instead of a scroll to the side.
+- **Charts** keep their words straight (they were stretched with the drawing), the days of the scheduled jobs come in
+  the language of the manager, and the hints that still named the settings of 0.2.23 lead to the line of the server.
+
+
+
+## 0.2.24 (2026-10-26)
+
+
+- **A new window for the manager**: every page and every dialog drawn on the WebView2 of Windows (the installer of
+  Microsoft comes with the manager when a PC lacks it). Columns you can widen and sort, filters, a right click menu
+  on each line, a page that stays as you left it when you come back, one copy open at a time, and a start in a
+  fraction of a second.
+- **Settings in one place**: *Site* first (time zone, language and keyboard of all the devices, language of the
+  manager), then *Infrastructure and servers*, where each iDRAC, Proxmox, vCenter or Veeam server has its own account
+  and a **Test** button that says in plain words what is wrong. No setting is written in two places any more.
+- **The hardware of the servers as the iDRAC shows it**: what the iDRAC says of each part (processors, memory, disks
+  and RAID, power supplies, fans, temperatures, voltages, batteries, chassis intrusion, licences, log), then every
+  disk with its remaining life and predicted failure, RAID volumes and the controller battery, memory module by
+  module, processors, network ports, temperatures with their thresholds, the hardware log of 30 days and every
+  firmware version. One line per server in Home.
+- **Ignore a notice for a while**, or until you restore it, with a note of why; it comes back by itself if it gets
+  worse.
+- **Who opens the manager**: personal access with the Windows account (a user or an AD group, at their level),
+  the access code kept for emergencies.
+- **A USB device as a drive, also when the others go whole**: `USB_LOCAL` (VID:PID) keeps it on the device in every
+  mode, its storage a drive in Windows; the manager sets it, or `USB_REDIRECT`, from the peripherals of a device, for
+  that device, its group or all, and plugs a device in again from there.
+- **The time zone from a list** in the settings of the device: every zone of tzdata, with a search while typing
+  ("rome" finds Europe/Rome) instead of the exact name to type ([#154](https://github.com/OpenThinRdp/openthinrdp/issues/154)).
+- **Anonymous counts from the devices really leave now**: they were sent with curl, which is not in the image, so
+  no device ever sent one; now python3, already in the image, sends them. A new device sends its first counts with
+  its own settings, before it takes the central ones; `ANON_STATS=off` in the central settings holds from then on,
+  also after an update ([privacy](docs/privacy.md)).
+
+
+
+## 0.2.23 (2026-10-25)
+
+The OpenThinRDP Manager 0.2.23: download **openthinrdp-manager-0.2.23.zip**, extract it, start **OpenThinRDP-Manager.exe**. The first time, choose *The servers alone* if you have no OpenThinRDP devices.
+
+Its files are signed (MANIFEST.txt, the project key): the launcher refuses a changed copy. Windows SmartScreen may ask the first time (the launcher is not signed with a certificate).
+
+
+- **The manager is a project of its own**: [openthinrdp-manager](https://github.com/OpenThinRdp/openthinrdp-manager),
+  free for any use, also commercial, and closed from this release. What it runs on your servers stays readable
+  (`commands\`, `rds\`), and it shows what it will do before you confirm. The manager of the releases up to 0.2.22
+  stays under the GNU GPL. The thin client does not change: GPLv3, open.
+- **It works without devices too**: the first start offers the servers alone, a Health Center for Hyper-V, clusters,
+  Remote Desktop, SQL and backups.
+- **A new Home**: the infrastructure, the devices, one list of what to look at, the sign-ins of today in their phases,
+  the jobs of today, 30 days of memory with a forecast. It shows the last reading of your PC at once, with its time,
+  while the new one comes (the infrastructure takes about half a minute).
+- **Experience**: how long each sign-in takes (broker, VM, Windows), the latency of the sessions, dropped and frozen
+  ones, per user and device, kept 40 days. Tell your users: see [privacy](docs/privacy.md).
+- **Scheduled jobs**: restart, switch off, a message or an update, once, daily or weekly, on devices or groups; each
+  device reports how it went.
+- **Certificates and the enterprise CA**: every certificate of every server on its page (what uses it, when it
+  expires, whether it renews by itself), the CA and its revocation list, and which RDP servers present a certificate a
+  device could verify. *Security > Enterprise CA* requests the signing certificate of the manager from your CA and
+  follows its renewals, sends the CA to the devices, which trust it from their next report, and gives the desktops
+  their RDP certificate from your CA (a template and the GPO, renewed by themselves): the way to `RDP_CERT=verify`,
+  the pilot groups first.
+- **Not only Hyper-V**: Proxmox VE, VMware vSphere, Veeam Backup & Replication and Citrix Virtual Apps and Desktops in
+  the Health Center, each from its own API, read only; the hardware of HPE iLO, Lenovo XClarity and Supermicro too.
+- **Peripherals and inventory**: model, serial number, BIOS and the USB devices of each device; a required peripheral
+  that is gone is shown to look at. Rules per group, an inventory to export, a status page in HTML.
+- **Health Center**: maintenance per item, notices when a problem comes or goes, history and forecast, the services
+  as their users reach them, leftovers, a baseline to come back to, iDRAC (power, supplies, temperatures), custom
+  checks and commands, backup of the VMs to a share (a Linux VM is copied with its memory), the witness and the FSMO
+  roles, administration without administrator rights (JEA), and `-HealthReport -Json` for Task Scheduler.
+- **The manager starts at once**: its launcher draws the access window in a fraction of a second while the manager
+  loads behind it; the menu and the titles come first, each page whole after. `OpenThinRDP-Manager.cmd` and `.vbs` go:
+  start `OpenThinRDP-Manager.exe` (`-Install` for a shortcut on each PC).
+- **The manager refuses changed files**: the files of a release are signed (`MANIFEST.txt`, the project key); a file
+  changed, missing or added stops the start with their list.
+- **Remote screen with consent**: `REMOTE_CONSENT=ask` asks the user of the device before the screen is shared.
+- Note: Microsoft Defender with old signatures may hold the manager back; update its signatures.
+
+
+
