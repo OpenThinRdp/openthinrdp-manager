@@ -2,6 +2,16 @@
 
 Every release of OpenThinRDP Manager, newest first. Downloads: [Releases](https://github.com/OpenThinRdp/openthinrdp-manager/releases).
 
+## 1.2.2 (2026-12-06)
+
+OpenThinRDP Manager 1.2.2: **opens again when its zip was extracted with Explorer** ([#11](https://github.com/OpenThinRdp/openthinrdp-manager/issues/11)).
+
+A zip downloaded with a browser marks its files as coming from the internet, and Windows refused to load the manager's WebView2 files from it: the manager said "WebView2 missing" on a PC that had it. Now it loads them from a clean copy in your profile (your folder stays as it is), and if the window ever fails to start it says the real reason.
+
+Already on 1.2.0 or 1.2.1 and it opens? It updates itself. It does not open? Download 1.2.2 below and extract it, or in the folder of the manager run `Get-ChildItem -Recurse | Unblock-File` in PowerShell.
+
+Thanks to @arnlav-dev for the precise report.
+
 ## 1.2.1 (2026-12-06)
 
 OpenThinRDP Manager 1.2.1, with [OpenThinRDP 0.4.1](https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.1).
