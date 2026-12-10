@@ -2,6 +2,17 @@
 
 Every release of OpenThinRDP Manager, newest first. Downloads: [Releases](https://github.com/OpenThinRdp/openthinrdp-manager/releases).
 
+## 1.2.3 (2026-12-10)
+
+OpenThinRDP Manager 1.2.3, with [OpenThinRDP 0.4.3](https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.3). Update the manager first: it knows the devices before and after 0.4.3.
+
+- **The keyboard each device really types with**: devices on 0.4.3 report the layout they use, and a device whose keys are not the ones set is a warning in the list, with both layouts in its summary. Devices on 0.4.0 to 0.4.2 are flagged: they always typed with `us` ([OpenThinRDP #270](https://github.com/OpenThinRdp/openthinrdp/issues/270)).
+- **The keyboard follows the language**: *Keyboard* is empty by default, in the settings of a device and of the site, and a device then uses the usual layout of its language. The list of layouts is in both places, with its help in every language.
+- **Disconnect** works with devices on 0.4.3, whose kiosk keeps no file in `/tmp` any more.
+- A management folder rebuilt from a device leaves out the device's SSH keys, checks every line it takes, and shows what decides its updates and its trust.
+- *Versions* keeps the signatures of your own checks and commands.
+- A virtual machine is found by its own name only when that name really leads back to it.
+
 ## 1.2.2 (2026-12-06)
 
 OpenThinRDP Manager 1.2.2: **opens again when its zip was extracted with Explorer** ([#11](https://github.com/OpenThinRdp/openthinrdp-manager/issues/11)).
