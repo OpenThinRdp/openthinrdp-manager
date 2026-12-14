@@ -2,6 +2,17 @@
 
 Every release of OpenThinRDP Manager, newest first. Downloads: [Releases](https://github.com/OpenThinRdp/openthinrdp-manager/releases).
 
+## 1.3.1 (2026-12-15)
+
+OpenThinRDP Manager 1.3.1 fixes the update from 1.2.x.
+
+- **The update from 1.2.x starts again.** After updating from 1.2.3, 1.3.0 did not start: "The files of the manager are
+  not the ones of its release: lang\en.psd1". The launcher of 1.2.x starts first after an update, and it took the old
+  language files that update leaves behind for files added by someone. 1.3.1 brings them along, signed, so the update
+  goes through by itself.
+- **Already on 1.3.0 and it does not start?** Extract the 1.3.1 zip over the folder of the manager, or move the files
+  `lang\*.psd1` of that folder into `previous\lang`, then start it again.
+
 ## 1.3.0 (2026-12-14)
 
 OpenThinRDP Manager 1.3.0, with [OpenThinRDP 0.4.5](https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.5). **Major update.** The manager is now one program (its engine in C#, no PowerShell window behind it), it can run as a
