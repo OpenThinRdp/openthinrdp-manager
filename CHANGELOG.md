@@ -2,6 +2,65 @@
 
 Every release of OpenThinRDP Manager, newest first. Downloads: [Releases](https://github.com/OpenThinRdp/openthinrdp-manager/releases).
 
+## 1.3.0 (2026-12-14)
+
+OpenThinRDP Manager 1.3.0, with [OpenThinRDP 0.4.5](https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.5). **Major update.** The manager is now one program (its engine in C#, no PowerShell window behind it), it can run as a
+Windows service, and it opens in a browser too. Update it before the devices that come with this release.
+
+### Highlights
+
+- **OpenThinRDP Assistant 1.1.0**, released with this manager ([its release](https://github.com/OpenThinRdp/openthinrdp-manager/releases/tag/assistant-v1.1.0)):
+  for a Windows PC at home or in a small office, automatic in two clicks. *Fix everything* gets the PC ready for Remote
+  Desktop, *Create the stick* writes the signed image of OpenThinRDP already set to connect to this PC. The stick is
+  written by the same code as the stick of the manager. It replaces Prepare the PC.
+- **A new engine, the same manager.** Every page, dialog and action was moved from PowerShell to one C# engine, checked
+  against the old manager on the same data. Pages are drawn once and changed in place: faster, and no flicker.
+- **Runs as a service (optional).** Settings > Manager > Service installs it: the manager starts with Windows under an
+  account of its own (a gMSA in a domain, or a dedicated local account), keeps reading the servers and the devices and
+  sends its notices with nobody signed in. The window of this PC, and of every user of it, shows the engine of the
+  service; each one signs in.
+- **The manager in a browser** (with the service): `https://<server>:8443/` from the internal network or a VPN only,
+  always with an account and its password (the accounts of the manager, the Windows accounts of the access list, the
+  emergency code). Programs that open on a PC (Remote Desktop, the terminal, the stick) stay in the window at the PC.
+  It installs as an app on PCs and phones, with its own icons outside Windows.
+- **Notices on channels**: mail (also port 465), Microsoft Teams, Slack, Google Chat, Discord, Telegram, ntfy, Gotify,
+  any webhook, the Windows event log, syslog, and the browsers signed in. Each one on or off, for every change or
+  errors only, with *Send a test* that shows the real answer. Their passwords and tokens are kept in the vault.
+- **Who is connected now** (Settings > Security, with the service): from where, at which level, since when, with
+  *Disconnect*. Taking an access away, lowering it or changing its password ends its sessions at once.
+- **Welcome in three steps** (management folder, site, installation stick) and a new **Tools** page: the installation
+  stick of the site, and a backup for disaster recovery of the Hyper-V hosts.
+- **The installation stick on a stick plugged into a device** (devices 0.4.5): the USB sticks of the devices that are on
+  are in the list of Tools next to the ones of this PC (and on the page of each device, also from the browser); the
+  stick of the site is written there, read back and compared. Only the stick has to be chosen: the account the devices
+  read the folder with is taken from them, and its password, read once from a device that uses it, is kept in the vault.
+- **The backup for disaster recovery followed**: its progress on Tools and on Home (for everyone who opens the
+  manager), its log readable while it runs, the reminder of the Health Center waiting for its end. A good backup of
+  Windows Server Backup counts for the reminder too, also when another program made it.
+- **A failed update said in words** next to the device, with its repair. A release published without the key of the
+  site, on devices that take only that key, is refused before it is copied; *Sign again with the site key* repairs one
+  already published.
+- **Users without reading the brokers** (#13, asked by @arnlav-dev): a user in session on a device is "signed in", with
+  the server the device says it is on in *Host* (devices 0.4.5). Desktop and VM still come from the brokers.
+- **A device showing a kiosk page has no user of its own** on the Users page while nobody is signed in on it: the name
+  left in its sign-in form no longer puts that user's desktop (and its problems) on the device.
+- **Most bits per colour of the screens** (`DISPLAY_MAX_BPC`, devices 0.4.5) in the settings of the devices.
+- **One file per language**, shared with the devices and with OpenThinRDP Assistant (the program for a Windows PC at
+  home).
+
+### Good to know
+
+- **Going back to a 1.2.x** is done by hand: start the launcher of that release (the 1.3.0 launcher starts only the new
+  engine).
+- **The service account is an administrator of its PC**: it reads the servers, writes the management folder and runs the
+  actions you ask. The log of the changes still names who clicked, not the service.
+- The old single webhook and mail of the Health Center become two channels by themselves; nothing to set again.
+- A notice reaches a browser only while the manager is open in it (no push with the browser closed).
+
+### Not in this release
+
+- Sign-in with a PIN kept in the TPM: next release.
+
 ## 1.2.3 (2026-12-10)
 
 OpenThinRDP Manager 1.2.3, with [OpenThinRDP 0.4.3](https://github.com/OpenThinRdp/openthinrdp/releases/tag/v0.4.3). Update the manager first: it knows the devices before and after 0.4.3.

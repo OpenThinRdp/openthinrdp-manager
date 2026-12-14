@@ -3,7 +3,7 @@
 Copyright (C) 2026 the OpenThinRDP authors (https://github.com/OpenThinRdp). All rights reserved.
 
 The OpenThinRDP Manager for Windows (the "Software": OpenThinRDP-Manager.exe, OpenThinRDP-Manager.core and every file
-released with them) is free of charge. It is not open source.
+released with them) is free of charge, for any use.
 
 ## What you may do
 
@@ -11,7 +11,8 @@ released with them) is free of charge. It is not open source.
    also to manage the infrastructure of your customers.
 2. Copy the Software unchanged, as it was released and with this license, to the computers of your organisation or
    of your customers.
-3. Read the commands it runs on your servers (the files in `commands\` and `rds\`), to know what it does there.
+3. Read the commands it runs on your servers, to know what it does there: the manager shows them before they run
+   (Show the commands), and the self-repair of the brokers is in `rds\`.
 
 ## What you may not do
 
@@ -33,6 +34,33 @@ you tell it to: read what it will do before you confirm.
 This license covers the manager only. The thin client (everything else in the OpenThinRDP repository) is under the
 GNU General Public License version 3 or later. The manager of the releases up to and including 0.2.22 was published
 under the GNU GPL version 3 or later, and those releases stay under it.
+
+## Parts of others
+
+The icons of the pages in a browser outside Windows (`web\icons.js`) are from Fluent UI System Icons
+(https://github.com/microsoft/fluentui-system-icons), under this license:
+
+    MIT License
+
+    Copyright (c) 2020 Microsoft Corporation
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
 
 ## End
 

@@ -7,6 +7,10 @@ it means and the fix.
 
 No agent to install. No server to build. No per-host license. **Download, extract, run.**
 
+**Your VMware renewal just doubled?** If you run Windows VMs, you most likely already pay for Windows Server Datacenter,
+and Hyper-V comes with it. Move to Hyper-V: the manager takes it from there, the cluster, the virtual desktops and every
+thin client in one window.
+
 **[⬇ Download the free manager](https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest)** · Windows 10/11
 and Windows Server · in English, Italian, German, French, Spanish and Chinese, its devices also in Dutch · it updates itself · [what's new](CHANGELOG.md) · [its page](https://openthinrdp.github.io/manager.html?from=manager-readme)
 
@@ -83,11 +87,11 @@ whole fleet: every device, every sign-in, how fluid each session was.
 ### Is it a PowerShell script that edits configuration files?
 No. That was the first manager of OpenThinRDP, in its first weeks (up to 0.2.22). Today it is a Windows application with
 releases of its own (1.0.0 from 28 October 2026), signed with the project key, that updates itself; the health center
-works also without any thin client. The commands it runs on your servers stay plain PowerShell you can read.
+works also without any thin client. Before it runs anything on your servers it shows you the exact commands (Show the commands).
 
 ### Is it really free?
-Yes, for any use, also in a company and for your customers. It is not open source: its license forbids selling it or
-building a competing product with it.
+Yes, for any use, also in a company and for your customers. Its license only forbids selling it or building a
+competing product with it.
 
 ### Does it need an agent or a server?
 No. It runs on your PC and reads your servers with Windows tools (WinRM, SQL) and the REST APIs of Proxmox, vCenter and
@@ -117,4 +121,4 @@ of thin clients from the same window.
 
 ## License
 
-Free for any use, also commercial, closed: see [LICENSE.md](LICENSE.md). The thin client OpenThinRDP is open source (GPLv3).
+Free for any use, also commercial: see [LICENSE.md](LICENSE.md). The thin client OpenThinRDP is open source (GPLv3).
