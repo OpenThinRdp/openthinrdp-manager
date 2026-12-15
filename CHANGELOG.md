@@ -2,6 +2,59 @@
 
 Every release of OpenThinRDP Manager, newest first. Downloads: [Releases](https://github.com/OpenThinRdp/openthinrdp-manager/releases).
 
+## 1.3.3 (2026-12-16)
+
+OpenThinRDP Manager 1.3.3: the manager installed in Program Files with one click, its service that installs with its
+own account and its rights on your servers, taken away completely when you remove it, and the beta channel for a
+group. Goes with OpenThinRDP 0.4.7.
+
+### New
+
+- **Install in Program Files.** `OpenThinRDP-Manager.exe -Install`, or Updates > This manager > Install in Program
+  Files: the manager copies itself into C:\Program Files\OpenThinRDP Manager (only the files of its signed release,
+  checked before and after the copy, with your vault), puts OpenThinRDP Manager on the desktop and in the Start menu,
+  and appears in Apps of Windows with its version, where it is removed again (its vault stays).
+- **Updated there by its installer.** A manager in Program Files updates itself through the same installer: the
+  signed files checked again, a file in use set aside and replaced, the service started again, the manager opened
+  again. An automatic update in a window without administrator rights says so once, instead of asking.
+- **Beta channel for a group.** Updates > Update to... > Beta: the group gets the test releases of OpenThinRDP as they
+  come out, and the stable one again when that is newer. The beta goes only into updates\versions\, never becomes the
+  version of the other devices, and the manager moves the group to every new beta by itself (never across a major
+  update without you).
+- **The version of OpenThinRDP on the stick of the site** is on the page before you write it.
+
+### Service
+
+- **Its rights on your servers, given as it is installed.** Choose "Read and safe repairs" (recommended), "Everything"
+  or "None, I give them": the manager registers its endpoint on every server of the Infrastructure with the account of
+  the service as operator, and gives it reading in SQL Server (the availability group, the error log, msdb and the
+  broker database). Nobody becomes an administrator of the servers. At the end, server by server, what it has.
+- **Its own account at every installation.** The group managed service account (gMSA) gets a name of its own each
+  time (otr-gestore-xxx), and its task is registered by the SID the domain controller gave: Windows remembers a name
+  for days, and a service made again with the name of a deleted account logged on as that one and never started.
+- **Removed completely.** Remove takes away everything the manager put there: the task, the port and its
+  certificate, the firewall rule, the account among the administrators and on the network folders, the gMSA and its
+  group when the manager made them and nobody else uses them, its place in the endpoint, its reading in SQL Server
+  and its access to the vault; at the end, what it could not take away and why.
+- **A service that does not get to run is taken away too.** When the installation fails after its script (the
+  access to the vault, the start), the manager removes it completely and puts the settings of the endpoint back.
+- **It opens again by itself** on the service once it is installed or started, as it says.
+- **A window while it installs.** "Installing and starting the service..." stays open until it is done.
+- **It runs from the folder of the manager.** The service and the helper that writes a stick as administrator start
+  the manager from its own folder, never from the copy of its shortcut in C:\ProgramData\OpenThinRDP, now closed to
+  the users of the PC.
+
+### Fixed
+
+- **"Show the commands" and then Close froze the manager.** An answer to a dialog now resumes only after its click
+  has been handled.
+- **The endpoint dialog said nothing while it worked.** It works in a window that says so, on all servers at once,
+  and gives the real result of each after its remote management has restarted. Lists of accounts are split at commas
+  only: "Domain Admins" is one name, not two.
+- **A Windows account given with its SID** (the account of the service) was refused by the vault as a bad name.
+- **The gMSA waited for and made readable.** A new gMSA is made on the domain controller of this PC and waited for
+  until it has it, with the access Windows' own tools give.
+
 ## 1.3.2 (2026-12-15)
 
 OpenThinRDP Manager 1.3.2: every group updated on its own from the Updates page, the Windows updates of your servers
