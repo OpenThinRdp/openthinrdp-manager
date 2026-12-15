@@ -4,8 +4,8 @@ Every release of OpenThinRDP Manager, newest first. Downloads: [Releases](https:
 
 ## 1.3.2 (2026-12-15)
 
-OpenThinRDP Manager 1.3.2: the Windows updates of your servers in the Health Center, the service that installs at the
-first try, and a security review of the whole manager.
+OpenThinRDP Manager 1.3.2: every group updated on its own from the Updates page, the Windows updates of your servers
+in the Health Center, the service that installs at the first try, and a security review of the whole manager.
 
 ### New
 
@@ -15,6 +15,18 @@ first try, and a security review of the whole manager.
   A warning after 14 days, an error after 40 (Settings > Infrastructure > General changes both). Hotpatch builds are
   compared with the hotpatch line. Without internet the manager compares the servers with each other and with the
   day of their last update. The day of the last update is in the facts of every server.
+
+### Updates, group by group
+
+- **Every group in the Updates page.** How many devices it has and which versions they run ("0.3.14 on 4, 0.4.5 on
+  1"), what it installs, how many are up to date, behind or with an error. A warning at the top when some groups are
+  behind the newest published.
+- **Update to... on every group.** Like all devices, always the newest, or one version (also an older one). The
+  manager fetches it from GitHub when the folder does not have it, signed again with the key of your site.
+- **Old devices go through 0.4.4 by themselves.** Devices older than 0.4.3 cannot install 0.4.5 or later directly.
+  When a group has some, the manager sets it on 0.4.4 first and, when all its devices have it, moves it on to the
+  version you chose. Nothing to remember, nothing to do by hand.
+- **Back to the newest** on a group kept on a version.
 
 ### Service
 
