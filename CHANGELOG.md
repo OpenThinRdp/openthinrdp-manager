@@ -2,6 +2,54 @@
 
 Every release of OpenThinRDP Manager, newest first. Downloads: [Releases](https://github.com/OpenThinRdp/openthinrdp-manager/releases).
 
+## 1.3.2 (2026-12-15)
+
+OpenThinRDP Manager 1.3.2: the Windows updates of your servers in the Health Center, the service that installs at the
+first try, and a security review of the whole manager.
+
+### New
+
+- **Windows updates of the servers, in the Health Center.** Every host, domain controller, broker and SQL replica is
+  compared with the list of security updates Microsoft publishes (the Security Update Guide, read once a day, no key
+  needed): "Build 26100.33650, the newest is 26100.34034 (KB5143580): the first update it lacks came out 35 days ago."
+  A warning after 14 days, an error after 40 (Settings > Infrastructure > General changes both). Hotpatch builds are
+  compared with the hotpatch line. Without internet the manager compares the servers with each other and with the
+  day of their last update. The day of the last update is in the facts of every server.
+
+### Service
+
+- **Pick its account from a list.** Your own account, another account of the domain (with its password, checked
+  before anything is installed), or a group: the manager makes a group managed service account (gMSA) that only this
+  PC may use, in the group you choose (OTR-Gestore by default, or Domain Admins).
+- **The certificate of your CA at the first try.** The manager asks the CA in your name, and offers only the templates
+  you may use.
+- **Nothing left behind when it fails.** A step that fails takes back every step done before it (account, port,
+  certificate, firewall rule, folder), and the reason goes into the log too.
+- **Refused from a folder others can change.** The service runs the program of the manager with its rights on your
+  servers: from a share where every user of the domain can write, anyone could put their own program there. The
+  manager now says who can change it and asks to install it in a folder only the administrators can change (such as
+  C:\Program Files\OpenThinRDP Manager).
+
+### Security
+
+- **A value with a typographic quote (’) could close a PowerShell string.** PowerShell takes ‘ ’ ‚ ‛ for single quotes
+  too: every value the manager puts into a script now has all of them doubled, and reads back as it was.
+- **Scripts that run as SYSTEM on your servers sit in a locked folder.** The backup for disaster recovery and the
+  broker self-repair are written into C:\ProgramData\OpenThinRDP with only SYSTEM and the administrators allowed to
+  change them (as the RDP certificate task already was); a file a user put there first is replaced.
+- **From a browser, at its level only.** Changing the anonymous data now needs an administrator; stopping the stick
+  being written and copying into the clipboard work only in the window of the PC of the manager.
+- **Outside a domain** the vault no longer offers access with Windows accounts, which Windows can only protect in a
+  domain: it opens with its code.
+
+### Fixed
+
+- **A slow USB stick no longer ends in "The writing did not start"** (#287, thanks @wvanommen). The manager follows the
+  helper that writes the stick through a progress file the helper replaces at each step; one read at that very moment,
+  after the first minute, was taken for a helper that never started, while the stick went on being written. Now the
+  minute only counts until the helper says anything, and only the helper really ending without its last word stops
+  the wait. The same in OpenThinRDP Assistant, which writes sticks with the same code.
+
 ## 1.3.1 (2026-12-15)
 
 OpenThinRDP Manager 1.3.1 fixes the update from 1.2.x.
