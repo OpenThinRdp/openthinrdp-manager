@@ -122,3 +122,11 @@ of thin clients from the same window.
 ## License
 
 Free for any use, also commercial: see [LICENSE.md](LICENSE.md). The thin client OpenThinRDP is open source (GPLv3).
+
+## Support the project
+
+The manager is free for any use and stays free. If it saves you a licence or a phone call, a donation helps it grow: it
+buys the hardware we test on and keeps the build and test machines running.
+
+- [Support it on Liberapay](https://liberapay.com/Ceschi-Ops), once or every month
+- [Donate with PayPal](https://paypal.me/openthinrdp)
