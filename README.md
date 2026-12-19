@@ -12,7 +12,7 @@ and Hyper-V comes with it. Move to Hyper-V: the manager takes it from there, the
 thin client in one window.
 
 **[⬇ Download the free manager](https://github.com/OpenThinRdp/openthinrdp-manager/releases/latest)** · Windows 10/11
-and Windows Server · in English, Italian, German, French, Spanish and Chinese, its devices also in Dutch · it updates itself · [what's new](CHANGELOG.md) · [its page](https://openthinrdp.github.io/manager.html?from=manager-readme)
+and Windows Server · in English, Italian, German, French, Spanish and Chinese, its devices also in Dutch · it updates itself · [what's new](CHANGELOG.md) · [its page](https://openthinrdp.com/manager.html?from=manager-readme)
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/OpenThinRdp/openthinrdp-manager/main/docs/m-home.png" alt="OpenThinRDP Manager home: health score, Hyper-V cluster, remote desktops, hardware, the problems to look at first, today's sign-ins" width="100%">
@@ -75,9 +75,9 @@ and Windows Server · in English, Italian, German, French, Spanish and Chinese, 
 
 ## Add free thin clients to the same window
 
-Your users connect to those desktops from somewhere. [OpenThinRDP](https://openthinrdp.github.io/?from=manager-readme) is **the first open
+Your users connect to those desktops from somewhere. [OpenThinRDP](https://openthinrdp.com/?from=manager-readme) is **the first open
 source thin client with RDP over UDP**: a light, locked-down Remote Desktop client for any thin client or PC, for
-Windows VMs on **Hyper-V, Proxmox, VMware or any cloud** ([Proxmox and VMware](https://openthinrdp.github.io/proxmox-vmware-thin-client.html?from=manager-readme)).
+Windows VMs on **Hyper-V, Proxmox, VMware or any cloud** ([Proxmox and VMware](https://openthinrdp.com/proxmox-vmware-thin-client.html?from=manager-readme)).
 Sessions that keep moving on bad lines, webcams up to 1080p at 30 fps in Teams and Zoom, USB devices passed whole,
 signed updates. With it, this same manager runs the
 whole fleet: every device, every sign-in, how fluid each session was.
@@ -107,7 +107,7 @@ Yes, built on their official APIs. Be one of the first sites to run it, and
 what we work on first.
 
 ### What is OpenThinRDP?
-The same team builds [OpenThinRDP](https://openthinrdp.github.io/?from=manager-readme), the first open source thin client with RDP over
+The same team builds [OpenThinRDP](https://openthinrdp.com/?from=manager-readme), the first open source thin client with RDP over
 UDP, for Remote Desktop on any hypervisor (webcams up to 1080p, Secure Boot, signed updates). With it, the manager also runs your whole fleet
 of thin clients from the same window.
 
