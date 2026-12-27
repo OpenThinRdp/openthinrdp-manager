@@ -2,6 +2,251 @@
 
 Every release of OpenThinRDP Manager, newest first. Downloads: [Releases](https://github.com/OpenThinRdp/openthinrdp-manager/releases).
 
+## 1.3.4 (2026-12-27)
+
+**Beta.** With this many changes we mark it as a beta, so that you know something may not work as it should.
+
+OpenThinRDP Manager 1.3.4: **update now if you use the Health Center or the Desktops page, on a Hyper-V cluster above
+all.** The readings of the earlier releases left something behind on the servers each time. Over days it added up, until
+a node could stop answering its cluster. This release leaves nothing behind, and warns you when anything else does.
+It also brings a new Updates page, sign-in with PIN and badge (beta) and the card of the Raspberry Pi,
+and the protected sign-in (beta).
+Goes with OpenThinRDP 0.5.0 (FreeRDP 3.35.0 with our changes).
+
+### What to do
+
+1. Update the manager, and its service if you have it.
+2. If you use the JEA endpoint, register it again: Settings > Checks and notices > Set the JEA endpoint > Register on the
+   checked. What it may run has changed, and until then the readings of those servers say that it does not know them.
+   WinRM restarts on each server 15 seconds later: better out of hours.
+3. Look at the Health Center after the first reading. A host that still holds what the earlier releases left there gets
+   the warning "Holds too much": Windows gives it back only when the server restarts. Restart the nodes one at a time,
+   after moving their roles.
+4. A manager up to 0.2.27 does not find this release by itself: download it from the
+   [Releases](https://github.com/OpenThinRdp/openthinrdp-manager/releases) and install it by hand.
+5. Accept once the certificate of every iDRAC and every platform whose certificate Windows does not trust
+   (self-signed): open Infrastructure, check the thumbprint on the server, then "Trust the new certificate". Until
+   then the manager sends no password to it, and says so. Earlier releases never kept the thumbprint and sent the
+   password to whatever certificate answered.
+6. If a mail notice goes to a relay with no user name and no TLS, send a test. The manager no longer signs in there
+   with its Windows account: if the relay wants it, turn TLS on or set a user name.
+7. If you lowered somebody's level in the vault with 1.3.3, their old keys still work: remove their access and give it
+   again. The files `vault-before-levels-*.dpapi` in `%LOCALAPPDATA%\OpenThinRDP` can be deleted by hand. Lowering a
+   level now also asks for the emergency password when its holder is above the new level.
+8. As long as you stay on 1.3.3, do not tick "Empty the disk before the backup" in the disaster recovery backup: it
+   could format a data disk with VMs on it.
+
+### Fixed
+
+- **One connection for each server, kept and used again.** Every reading used to open a new one. Through the JEA
+  endpoint Windows makes a temporary account for each connection, and the cluster service can keep it for good: more than a
+  thousand a day on a host.
+- **The storage of a cluster is read from the cluster itself**, no longer from the storage service of the node, where
+  each reading left threads and handles. The number of its disks and the repairs under way are not shown any more. A pool
+  or a virtual disk that is not healthy still blocks moving the roles away.
+- **A question to the cluster runs in a process of its own, which ends with it**, after a minute at most. A cluster that
+  does not answer no longer collects questions.
+- **The cluster is asked on a different node every 15 minutes**, no longer always on the same one.
+- **The memory of the manager no longer grows** by a little at every reading of the hardware (iDRAC). The service also
+  starts again by itself should it ever pass 2 GB.
+- **A reading that does not stop** no longer blocks the ones after it, and no other is started on top of it.
+- **The transcripts of the JEA endpoint** older than 30 days are removed from the servers. Copy them elsewhere if
+  you must keep them longer.
+- **Registering the JEA endpoint** said "registered" also when the server had refused the new one and kept the one of
+  before. Now it says why it was refused, and what it sends stays well under the limit of WinRM.
+- **A device is down only when it is silent twice.** An address that had just moved to another machine (a pair of servers
+  with one address) was told as down for one reading.
+- **The name of a Linux VM** that gives the error of its own resolver in place of a name is no longer a warning.
+- **A backup of the VMs with a host that never finished** was shown as done. Now it is an error, and says which host. A
+  backup can no longer be prepared while another one is running.
+- **A mail notice with a user name and no TLS** to a server that is not this PC is no longer sent, because its password
+  would travel in clear. The Health Center says which channel is affected: turn TLS on in its settings.
+- **Only the `v<number>` tags of GitHub are versions of the devices**: the pre-release `notice` and other tags are no
+  longer taken for one.
+- **The service starts again through its scheduled task**, with its settings and port, and its account's Windows
+  profile goes with it. The WebView2 installer is listed in `MANIFEST.txt`, so the installation copies it into Program
+  Files.
+- **Moving the management folder** stops the copy after 30 minutes with a clear message, and the copy can be
+  cancelled: nothing is moved then.
+- **Saving a scheduled job while its file could not be read** (the folder away a moment) saved that job alone and
+  removed every other one. Now the save stops and says why; the Jobs page and Home say the file cannot be read
+  instead of "no jobs".
+- **A dialog over another one**: Esc closed both, the one under it left waiting for an answer.
+- **The language bar comes back**: a translation added by hand, or a language file changed after it was signed, is
+  said in a bar while it is in use (#258), as before 1.3.
+- **Tables sorted by a number** (minutes, sizes) sorted them as text in some columns, and the sorted column showed no
+  arrow.
+- **The Access page without a vault** failed at every refresh; it now says the people are kept in the vault.
+- A page with something typed and not saved says again why it waits for new data; a card updated alone is updated at
+  the next drawing too; the suggestions of a field are no longer added to the page at every drawing.
+- One reading of the devices at a time (a save, the timer and a button no longer read them together); the checks
+  of the infrastructure stop what is still asked past their time.
+- **Old update packages go as soon as no device needs them**: also when the version kept for the site, a group or a
+  device changes, not only when the next release is downloaded.
+- The welcome of a new folder knows whether the common settings were saved, instead of guessing it from the file.
+- A window of this PC closed while the service stopped no longer leaves an error behind; two errors at once are both
+  written to the log.
+- A button with nothing to do (a session to sign out that is not there) is hidden by what its reason is, no longer by
+  its words: in a language where two reasons read alike, a button that could not run for a real problem was hidden too.
+- **The disaster recovery backup with "Empty the disk"** refused only the boot, system and cluster disks, so a data
+  disk with VMs on it could be formatted. Now a volume with files of a VM of the host is refused, and so is a disk
+  that is no longer the one chosen.
+- **Scheduled disaster recovery backups**: one that did not start is said; one set for later is replaced only when the
+  new one is registered; a second one cannot start on a host while one runs.
+- **Turning off or acting on the wrong machine or person.** A VM outside the cluster with the same name as a clustered
+  one could turn off the other. A sign-out, disconnect or message could reach somebody else who had got the same
+  session number. Turning off several VMs at once, when their users could not be read, closed who was connected
+  without a warning.
+- **Actions allowed on what had not been read.** A host could be drained or restarted without the whole cluster read,
+  a drain could be told as done with the roles not read, and the SQL primary could be moved with databases not read.
+  Now they stop and say what was not read. Restarting a node also counts its VMs outside the cluster.
+- **Green without having read.** A server or a folder that did not answer could show as all well, or as zero devices,
+  groups or events, and the health report could end with code 0 after a partial reading. Now it says what was not
+  read.
+- **Ignore and "false alarm" work on one item**, no longer on every item of the same check.
+- **Repairs**: the settings are written only after you say yes, the repair acts on the service it names, and "do not
+  register in DNS" changes that address only, no longer the whole network card.
+- **Settings that could not be saved**: saving the settings of the desktops or of the infrastructure (custom checks
+  for named servers and sending the site key too) ended in an error, and a browser notice channel could not be added.
+- **Settings that lost something.** With the vault closed, adding a line with an account removed the accounts of the
+  other lines. Two managers saving the health settings could undo each other. A new vault or certificate authority
+  could be written over one that could not be read for a moment. In a manager without a vault, saving a notice channel
+  with its password field left empty erased the password.
+- **Notices**: a mail on port 465 could never leave the installed manager; a notice that failed to send was not tried
+  again.
+- **Devices**: typed text was lost when the file could not be written; a WireGuard key was lost if the vault was not
+  saved; two sticks could be written at once; a stick prepared on a device could be written to another disk that now
+  had that name; the page did not always redraw after a change.
+- **Versions of the settings**: a lost history index deleted versions, a second PC could erase the copies of the
+  first, and a version saved during a copy was dropped.
+- **GitHub not answering** moved the groups on a beta back to the stable version.
+- **Log**: the export was cut at 2 MB, or empty while the file was busy.
+- **Binding your own RDP certificate, or reading the TLS of the desktops**, failed.
+- **Uninstalling** while the Task Scheduler did not answer left the service behind.
+
+### New
+
+- **The Health Center warns days before.** Of every Windows server it follows the threads, the handles and the memory of
+  the main processes, and the sign-ins Windows keeps. When one only grows and never comes down, it says which one, how
+  fast and what to do. A system service that never leaves the processor is said too.
+- **The Health Center in areas, each with its switch.** Hyper-V, domain, remote desktops, SQL Server, servers, devices,
+  backup and the rest: what is off is neither asked nor shown, and an area that is on without a server says so.
+- **XCP-ng (XenServer too) in the Health Center**, from the API of the pool master: hosts, VMs, storage, HA, alerts.
+  It has never been tried on a real pool: please tell us how it goes.
+- **The versions, with what they change.** The versions of GitHub, of the folder and those your devices run, each
+  with its type, its day, how many devices have it, a Changes button and Install... The changes are shown well laid
+  out, with headings, lists and links, for the devices and for this manager too.
+- **Every device, by version.** Every device is listed, off and without a group too, with its group, what it has,
+  what it installs and its state. A click on a version (in the list or on its pill) shows only the devices on it.
+- **Install... where you choose.** The whole site, some groups or some devices, ticked in a list; before anything is
+  written the manager says how many devices change, those that would go back and those that go through the bridge.
+- **Extend to the whole site.** How far the newest version is, and one button to give it to everyone after a pilot.
+- **Devices too old taken through 0.4.4 one by one.** A device below 0.4.3 (the spare ones on 0.2 too, off or without
+  a group) installs 0.4.4 first and then its version, by itself, without moving the other devices of its group.
+- **A click on a check shows what it found.** In the Infrastructure and on Home: who SQL refused (from where, how
+  many times, why), the errors of the System log with their words, the services that failed, with Repair and Ignore.
+  The notices say what each new problem found, not its title alone.
+- **The card of a Raspberry Pi 4.** Devices > the site > Add devices writes an SD card or a USB disk for a Raspberry Pi
+  too, with the settings of the site on it: choose the device, then the card. The Raspberry Pi works from that card,
+  nothing is installed. OpenThinRDP Assistant does the same for one PC. An SD card in a reader of the PC is listed too.
+- **Choose the version of a stick.** A **Version** menu on the stick and on the card of a Raspberry Pi lists every
+  version that has the image for the device, newest first, betas marked "(beta)"; the newest that is not a beta is
+  proposed, else the newest beta. Whatever you choose is checked as before. Versions before 0.4.5 do not read the
+  settings written on the stick.
+- **Rename a group.** Right click on a group in the tree: its folder, the rules that put new devices in it, the
+  scheduled tasks, the peripherals and the people of PIN and badge follow the new name. A device that is in the group
+  by its own setting is named, and the group keeps its name.
+- **Access (beta, needs OpenThinRDP 0.5.0 on the devices).** People sign in at the devices with a PIN, a badge, a QR
+  card or badge and PIN instead of the Windows password: the operating mode first (desktop of the station or of the
+  person), the people of each mode, the devices, the access log, and what the sign-in needs. A banner says it is a
+  beta: while it is on at a site, the anonymous data of its manager (and of the devices that use it) stay on *Full*
+  whatever is chosen ([privacy](https://openthinrdp.com/privacy.html)).
+- **Protected sign-in (beta, needs OpenThinRDP 0.5.0 on the devices).** With Remote Credential Guard the password or the
+  PIN does not reach the Windows computer. Off as it comes. It works only connecting straight to a PC or server of the
+  domain, with Kerberos: where the configuration of a site or group connects straight, the manager offers it with one
+  button; where it is on behind a broker or an RD Gateway, it warns that the sign-in will fail. While it is on, the
+  anonymous data are sent in full.
+- **Signed security notices.** The manager reads the notice of the project where it already looks for releases (at
+  its start and every 6 hours), checks both signatures (OpenPGP and ML-DSA), and keeps the three files in
+  `updates\notice\` of the folder: the devices with a management folder read it there and never contact GitHub for it.
+  While a device of the site is below the version that fixes the problem, a red card at the top of the Health Center
+  says what the notice says, how many devices are concerned (the first eight by name) and has a button to the Updates
+  page. A notice withdrawn is taken out of the folder. Needs OpenThinRDP 0.5.0 on the devices.
+- **Recommended, in the Health Center.** A list of what the site could do better, each entry only when its rule is
+  certain and with one button: verify the RDP certificates when the domain has its own authority but the devices ignore
+  them; a pilot group for updates; the secrets of the devices in the TPM when it is there; the security updates when
+  they are off; devices that cannot update by themselves and are behind; a channel for notices. It is worked out from
+  the last reports of the devices and the settings of the site: no server is asked.
+- **Pages in their places.** The site and each group of *Devices* in tabs, one place for each thing; *Users* with
+  sessions, experience and PIN and badge in tabs; *Infrastructure* with status, settings, backup and ignored notices in
+  tabs (the *Tools* page is gone); *Updates* before *Scheduled*; *History* is now *Log*; a device has an *Activity* tab
+  and rings for processor, memory and temperature under its name, with the free disk in its summary. The settings of the
+  devices are in twelve smaller groups that fold (*Essentials* open), with the value as it comes and a filter for the
+  settings that differ.
+- **The manager in Dutch**, like the devices.
+
+### Changed
+
+- New installations name the service account and its group in English (`otr-manager-xxx`, `OTR-Manager`) and offer
+  `OTR-SmartcardSignIn` as the certificate template of the badges. A group `OTR-Gestore` already in the domain is still
+  the one used, and a template already chosen stays.
+- **Actions refuse more before doing harm**: moving a VM with a vTPM to a host without its guardian key, stopping the
+  last node that answers, the last domain controller, broker or SQL replica, or the host the manager runs on,
+  restarting a host with a VM paused because it lost its disk, upgrading a VM so that the other host could no longer
+  start it, and shutting down a VM where Windows is being installed. The same repair runs at most 3 times in 24 hours.
+- **OpenVPN profiles** are filtered more strictly: a profile with directives that are not those of a client, taken
+  before, is now refused.
+
+### Removed
+
+- **The management folder in the domain** (*Name it in the domain*, `folders.conf` in NETLOGON). Devices from
+  OpenThinRDP 0.5.0 no longer look there; the manager no longer writes the file, nor updates it when the folder is
+  moved. A device that had found its folder that way keeps it as its own setting. Set the folder in the settings of the
+  device, in the image, or on a stick written by the manager.
+
+### Security
+
+- Found by a full review and fixed: what an operator sees on the sign-in page of a browser follows the level of who
+  looks, not the manager's; checkpoints need an operator and new VMs an administrator; ignoring a notice or showing it
+  back is for administrators and goes in the log; a command of the Health Center without a level is of administrators
+  only; JSON nested past 100 levels is refused; one web sign-in try at a time per address; the password of the PFX
+  files of a backup no longer stays in the job the host keeps (it goes apart, readable by SYSTEM and administrators
+  only, deleted when read); `-Install` locks the folder in `%ProgramData%`; a CSV export cannot start a formula; the
+  values read from devices and from the vault are quoted where they reach a command (account names, service names).
+- The launcher: split by task, its messages in the language of the release, the check of the signed files in a part of
+  its own; no `Invoke-Expression` left in the build.
+- **A platform or iDRAC with a certificate not accepted** got the password all the same (see *What to do*).
+- **A mail notice without TLS** could send the Windows account of the manager to the relay; with no user name and no
+  TLS it now sends anonymously.
+- **Lowering somebody's level in the vault** left them the keys of the level before.
+- **Files of the management folder changed by someone else** were signed again as if the manager had written them, and
+  removing one file turned signing off. A custom script changed between your confirmation and the signature was signed
+  too. An open manager now leaves such a file unsigned and says so.
+- **Web sign-in**: choosing a person from the list could give access to the wrong account; access removed or a
+  password changed during a sign-in still let it in; writing the name in another way got around the lock after wrong
+  passwords; the password can no longer end up in the address.
+- **Another user of the same PC** could load a library of their own into the manager, or keep the rights on its folder
+  in `%ProgramData%` by creating it first.
+- **On the servers**, the files of the backup job and the records written as SYSTEM are readable by administrators
+  only, and the file of the JEA endpoint now lives under Program Files.
+- **Sticks written on a device** whose SSH key had never been seen are refused.
+- **Removing the service** and answering no to the removal of its access to the vault still deleted its password and
+  said it was removed.
+- **A false alarm report** could still carry names of SQL databases, availability groups, instances and listeners,
+  IPv6 addresses and two-letter names.
+
+### Anonymous data
+
+- With *Full*, the manager also sends the number of devices it manages (the range as before), a random id of its
+  installation (made once, kept only on that PC) and a random id of the site: the manager writes it once in the common
+  settings, and the devices from OpenThinRDP 0.5.0 send it too, so the project can tell which devices belong to the
+  same site. Neither says which site it is.
+- The errors of the manager are now sent with which ones they are, not only how many: the type of the error with its
+  Windows number, what the manager was doing and the function it came from, in names of our code only. Never the text of
+  an error. The privacy page lists it.
+- The country and city are now kept from the anonymous data, worked out from the connection by the analytics service.
+  The IP address itself is still never stored. The privacy page says so.
+
 ## 1.3.3 (2026-12-16)
 
 OpenThinRDP Manager 1.3.3: the manager installed in Program Files with one click, its service that installs with its
